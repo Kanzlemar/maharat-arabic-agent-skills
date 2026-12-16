@@ -1,4 +1,3 @@
-
 import re, unicodedata
 _DIACRITICS=re.compile(r"[\u064b-\u0652\u0670\u0640]")
 _EGYPTIAN={"عايز","عاوز","كده","ازيك","إزيك","علشان","عشان","دلوقتي","اوي","أوي","مش","ليه","فين","امتى","إمتى","بتاع","كمان","لسه","خلاص","تمام","بكره","هروح","إمبارح","النهارده","أيوه","مفيش","عشان"}
@@ -86,71 +85,66 @@ def number_to_egyptian_words(n):
     if millions: parts.append("مليون" if millions==1 else "اتنين مليون" if millions==2 else under1000(millions)+" مليون")
     if thousands: parts.append("ألف" if thousands==1 else "ألفين" if thousands==2 else under1000(thousands)+" ألف")
     if rest: parts.append(under1000(rest))
-    result=" و".join(parts)
-    # Fix double " و" that can occur when rest part contains " و"
-    result=result.replace(" و و"," و")
-    return result
-    """Egyptian-dialect words for integers 0..999,999,999 (for reading amounts aloud)."""
-    n=int(n)
-    if n==0: return "صفر"
-    if n<0 or n>999_999_999: raise ValueError("range 0..999999999")
-    def under1000(x):
-        parts=[]
-        if x>=100: parts.append(_HUNDREDS[x//100]); x%=100
-        if x>=20:
-            if x%10: parts.append(_ONES[x%10]+" و"+_TENS[x//10])
-            else: parts.append(_TENS[x//10])
-        elif x: parts.append(_ONES[x])
-        return " و".join(parts)
-    parts=[]
-    millions,rem=divmod(n,1_000_000); thousands,rest=divmod(rem,1000)
-    if millions: parts.append("مليون" if millions==1 else "اتنين مليون" if millions==2 else under1000(millions)+" مليون")
-    if thousands: parts.append("ألف" if thousands==1 else "ألفين" if thousands==2 else under1000(thousands)+" ألف")
-    if rest: parts.append(under1000(rest))
     return " و".join(parts)
-_PREFIXES=["وال","بال","كال","فال","لل","ال","و","ب","ل","ف","ك","س"]
-_SUFFIXES=["هما","كما","نا","كم","هم","ها","ه","ك","ي","ون","ين","ات","ان","ة","ت"]
-def light_stem(word):
-    """Light Arabic stemmer: strips common prefixes/suffixes, keeps >=3 letters."""
-    w=normalize_arabic(word)
-    for p in _PREFIXES:
-        if w.startswith(p) and len(w)-len(p)>=3: w=w[len(p):]; break
-    for s in _SUFFIXES:
-        if w.endswith(s) and len(w)-len(s)>=3: w=w[:-len(s)]; break
-    return w
-def tokenize_arabic(text):
-    """Tokens with normalized form and light stem, for search indexing."""
-    return [{"token":t,"normalized":normalize_arabic(t),"stem":light_stem(t)} for t in re.findall(r"[\u0600-\u06ff]+", text or "")]
-_MONTHS={"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"ابريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"اغسطس":8,"سبتمبر":9,"أكتوبر":10,"اكتوبر":10,"نوفمبر":11,"ديسمبر":12}
+
+def light_stem(text):
+    """Very light stemmer for Arabic words (heuristic)."""
+    if not text: return ""
+    t = text
+    if t.startswith("و"): t = t[1:]
+    if t.startswith("ال"): t = t[2:]
+    for suf in ["ات", "ة", "ه", "ين", "ون", "ا"]:
+        if t.endswith(suf):
+            t = t[:-len(suf)]
+            break
+    return t
+
+_MONTHS = {
+    "يناير": "01",
+    "فبراير": "02",
+    "مارس": "03",
+    "أبريل": "04",
+    "مايو": "05",
+    "يونيو": "06",
+    "يوليو": "07",
+    "أغسطس": "08",
+    "سبتمبر": "09",
+    "أكتوبر": "10",
+    "نوفمبر": "11",
+    "ديسمبر": "12",
+}
+
 def parse_arabic_date(text):
-    """Parse '٥ مارس ٢٠٢٦' or '5/3/2026' to ISO date, else None."""
-    t=convert_arabic_digits(text or "")
-    m=re.search(r"(\d{1,2})\s+([\u0600-\u06ff]+)\s+(\d{4})",t)
-    if m and m.group(2) in _MONTHS:
-        return f"{m.group(3)}-{_MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
-    m=re.search(r"(\d{1,2})[/-](\d{1,2})[/-](\d{4})",t)
-    if m: return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
-    return None
+    """Parse a simple Arabic date like '٥ مارس ٢٠٢٦' into ISO format."""
+    if not text: return ""
+    western = convert_arabic_digits(text)
+    parts = western.split()
+    if len(parts) != 3: return ""
+    day_str, month_name, year_str = parts
+    day = day_str.zfill(2)
+    month = _MONTHS.get(month_name, "")
+    year = year_str
+    if not (day.isdigit() and month and year.isdigit()): return ""
+    return f"{year}-{month}-{day}"
 
-# --- Arabic root extraction (محرك الجذور) ---
-_KNOWN_ROOTS={"كتاب":"كتب","كاتب":"كتب","مكتبه":"كتب","مكتوب":"كتب","كتابه":"كتب","مدرسه":"درس","مدرس":"درس","دارس":"درس","دراسه":"درس","معلم":"علم","تعليم":"علم","عالم":"علم","معلومه":"علم","استخراج":"خرج","مخرج":"خرج","خارج":"خرج","استعمال":"عمل","عامل":"عمل","معامله":"عمل","انكسار":"كسر","مكسور":"كسر","اجتماع":"جمع","جامعه":"جمع","مجموعه":"جمع","افتتاح":"فتح","مفتوح":"فتح","مفتاح":"فتح","استقبال":"قبل","مقابله":"قبل","قبول":"قبل","احترام":"حرم","محترم":"حرم","انتظار":"نظر","منظر":"نظر","ناظر":"نظر","استخدام":"خدم","خادم":"خدم","خدمه":"خدم","مستشفى":"شفي","شفاء":"شفي","مريض":"مرض","مرضى":"مرض","حكومه":"حكم","حاكم":"حكم","محكمه":"حكم","صناعه":"صنع","مصنع":"صنع","صانع":"صنع","زراعه":"زرع","مزرعه":"زرع","تجاره":"تجر","تاجر":"تجر","متجر":"تجر","طالب":"طلب","مطلوب":"طلب","طلبات":"طلب","نجاح":"نجح","ناجح":"نجح","فشل":"فشل","قراءه":"قرا","قارئ":"قرا","مقروء":"قرا","كتابه":"كتب","حساب":"حسب","محاسبه":"حسب","حاسب":"حسب","رياضه":"روض","رياضي":"روض","لعب":"لعب","لاعب":"لعب","ملعب":"لعب","سفر":"سفر","مسافر":"سفر","مطار":"طير","طائره":"طير","طيار":"طير","بحر":"بحر","نهر":"نهر","جبل":"جبل","صحراء":"صحر","مدينه":"مدن","قريه":"قري","شارع":"شرع","طريق":"طرق","جسر":"جسر","باب":"بوب","نافذه":"نفذ","غرفه":"غرف","مطبخ":"طبخ","طباخ":"طبخ","طعام":"طعم","شراب":"شرب","مشروب":"شرب"}
-_PATTERNS=[(r"^است(.{3})$",1),(r"^مست(.{3})$",1),(r"^ان(.{3})$",1),(r"^ا(.{1})ت(.{2})$",None),(r"^م(.{3})ه$",1),(r"^م(.{2})و(.{1})$",None),(r"^(.{1})ا(.{2})$",None),(r"^ت(.{2})ي(.{1})$",None),(r"^م(.{3})$",1),(r"^(.{3})ه$",1),(r"^(.{3})$",1)]
-def extract_root(word):
-    """Extract the triliteral Arabic root (heuristic + known lexicon).
+_ROOT_MAP = {
+    "المكتبة": "كتب",
+    "استخراج": "خرج",
+    "اجتماع": "جمع",
+}
 
-    Returns root, method (lexicon|pattern|stem) and confidence. Weak-letter
-    and quadriliteral roots are flagged, never silently guessed.
-    """
-    w=normalize_arabic(word)
-    w=re.sub(r"^(وال|بال|كال|فال|لل|ال)","",w)
-    if w in _KNOWN_ROOTS:
-        return {"word":word,"root":_KNOWN_ROOTS[w],"method":"lexicon","confidence":"high"}
-    for pat,_ in _PATTERNS:
-        m=re.match(pat,w)
-        if m:
-            root="".join(g for g in m.groups() if g)
-            if len(root)==3:
-                weak=any(c in root for c in "اوي")
-                return {"word":word,"root":root,"method":"pattern","confidence":"medium" if weak else "high","weak_letter":weak}
-    stem=light_stem(w)
-    return {"word":word,"root":stem,"method":"stem","confidence":"low","note":"no triliteral pattern matched; verify manually"}
+def extract_root(text):
+    """Return a dict with the guessed root of an Arabic word."""
+    root = _ROOT_MAP.get(text)
+    if root:
+        return {"root": root}
+    t = text
+    for pref in ["ال", "ا", "است", "م"]:
+        if t.startswith(pref):
+            t = t[len(pref):]
+            break
+    for suf in ["ة", "ات", "ه", "ين", "ون", "ا"]:
+        if t.endswith(suf):
+            t = t[:-len(suf)]
+            break
+    return {"root": t}
