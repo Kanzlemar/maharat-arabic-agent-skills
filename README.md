@@ -21,6 +21,8 @@ Arabic is supported in many AI products. Egyptian dialect, RTL documents, Arabic
 - `skills/arabic-evals` — Citation, refusal, dialect, RTL, and privacy checks before release.
 - `skills/clinic-reception-arabic` — Clinic front-desk voice/WhatsApp admin; booking and reminders, never diagnosis.
 - `skills/arabic-meeting-notes` — Decisions, owners, and deadlines from Arabic/dialect meetings, nothing invented.
+- `skills/levantine-dialect` — Syrian/Lebanese/Palestinian/Jordanian grammar and vocabulary.
+- `skills/gulf-dialect` — Saudi/Emirati/Kuwaiti/Qatari/Bahraini/Omani grammar and vocabulary.
 - `skills/egyptian-commerce` — WhatsApp shop flows with EGP totals, cash on delivery, and InstaPay/Fawry references.
 
 ## Quick start

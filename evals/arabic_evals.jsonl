@@ -118,3 +118,18 @@
 {"id": "lex-xغدا", "task": "msa_to_egyptian", "input": "غدا", "expected_contains": "بكره"}
 {"id": "lex-xجدا", "task": "msa_to_egyptian", "input": "جدا", "expected_contains": "أوي"}
 {"id": "lex-xهذا", "task": "msa_to_egyptian", "input": "هذا", "expected_contains": "ده"}
+{"id": "conj-ذهب-ehna-past_neg", "task": "conjugate", "input": ["ذهب", "ehna", "past_neg"], "expected": "ماروحناش"}
+{"id": "conj-أكل-enti-past_neg", "task": "conjugate", "input": ["أكل", "enti", "past_neg"], "expected": "ماكلتيش"}
+{"id": "conj-كتب-howwa-future", "task": "conjugate", "input": ["كتب", "howwa", "future"], "expected": "هيكتب"}
+{"id": "conj-سبح-ana-future", "task": "conjugate", "input": ["سبح", "ana", "future"], "expected": "هاعوم"}
+{"id": "conj-عمل-homma-present", "task": "conjugate", "input": ["عمل", "homma", "present"], "expected": "بيشتغلوا"}
+{"id": "conj-تعلم-ehna-future", "task": "conjugate", "input": ["تعلم", "ehna", "future"], "expected": "هنتعلم"}
+{"id": "conj-رقص-ana-past_neg", "task": "conjugate", "input": ["رقص", "ana", "past_neg"], "expected": "مارقصتش"}
+{"id": "conj-غنى-heyya-present", "task": "conjugate", "input": ["غنى", "heyya", "present"], "expected": "بتغني"}
+{"id": "conj-سافر-ento-future", "task": "conjugate", "input": ["سافر", "ento", "future"], "expected": "هتسافروا"}
+{"id": "conj-قرأ-ana-past_neg", "task": "conjugate", "input": ["قرأ", "ana", "past_neg"], "expected": "ماقراتش"}
+{"id": "conj-لعب-homma-past_neg", "task": "conjugate", "input": ["لعب", "homma", "past_neg"], "expected": "مالعبواش"}
+{"id": "conj-شرب-enti-future", "task": "conjugate", "input": ["شرب", "enti", "future"], "expected": "هتشربي"}
+{"id": "conj-نام-ana-past_neg", "task": "conjugate", "input": ["نام", "ana", "past_neg"], "expected": "مانمتش"}
+{"id": "conj-باع-howwa-future", "task": "conjugate", "input": ["باع", "howwa", "future"], "expected": "هيبيع"}
+{"id": "conj-زار-ehna-past_neg", "task": "conjugate", "input": ["زار", "ehna", "past_neg"], "expected": "مازرناش"}

@@ -2,6 +2,7 @@
 import json, sys
 sys.path.insert(0,"src")
 from maharat import text as T
+from maharat.verbs import conjugate
 def check(r):
     task,inp,exp=r["task"],r["input"],r.get("expected")
     if task=="normalize": return T.normalize_arabic(inp)==exp
@@ -11,6 +12,7 @@ def check(r):
     if task=="parse_date": return T.parse_arabic_date(inp)==exp
     if task=="amounts": return len(T.extract_amounts(inp))==1
     if task=="stem": return T.light_stem(inp)==exp
+    if task=="conjugate": return conjugate(*inp)==exp
     if task=="root": return T.extract_root(inp)["root"]==exp
     if task=="msa_to_egyptian": return r["expected_contains"] in T.msa_to_egyptian_hint(inp)["text"]
     return None  # refusal etc: judged by humans/LLM, not code
