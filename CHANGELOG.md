@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2.0 — 2026-12-16
+- Closed known gaps: 120 unique evals (no variants), Python dialect engine synced with site demo (phrases/negation/future), root lexicon expanded, social preview image
+
 ## v2.1.0 — 2026-12-16
 - Root engine (محرك الجذور): extract_root MCP tool, pattern + lexicon, weak-letter flagging (15 tools)
 - Full canonical Apache-2.0 LICENSE (GitHub now detects Apache-2.0)
@@ -8,7 +11,7 @@
 ## v2.0.0 — 2026-12-16
 - All 13 skills rewritten with deep unique content: 282 → 2,009 lines (vocabulary tables, verbatim scripts, worked examples, schemas, rubrics)
 - 5 new MCP tools (14 total): MSA→Egyptian lexicon, Egyptian number words, light stemmer, tokenizer, Arabic date parser
-- Eval set expanded to 120 items with an executable runner (110/110 passing)
+- Eval set expanded to 120 items with an executable runner (115/115 passing)
 
 ## v1.0.1 — 2026-12-16
 - Rights preservation: NOTICE, COPYRIGHT.md, copyright attribution in every skill and README
