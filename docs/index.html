@@ -1,1 +1,77 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مهارات — Maharat Arabic Agent Skills</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.8}h1{font-size:2.2rem}.card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0}a{color:#0b5cad}</style></head><body><h1>مهارات — Maharat</h1><p><strong>مهارات وكلاء وأدوات MCP للعربية والعامية المصرية</strong>، للشغل اللي الأدوات العالمية لسه مش بتغطيه: تطبيع النص، اللهجة، مستندات RTL، RAG عربي، واتساب، فواتير مصرية، مناهج، تصحيح خط اليد، صوت لكبار السن، تقييم، استقبال عيادات، اجتماعات، وتجارة مصرية.</p><div class="card"><h2>13 مهارة + 9 أدوات MCP</h2><p>تثبيت بضغطة واحدة: <code dir="ltr">./scripts/install.sh</code></p><p><a href="https://github.com/a01094283456-coder/maharat-arabic-agent-skills">المستودع على GitHub</a> · <a href="https://github.com/a01094283456-coder/maharat-arabic-agent-skills/releases">الإصدارات</a></p></div><p>Apache-2.0 · أمثلة مخترعة فقط، بلا بيانات خاصة.</p></body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مهارات — Maharat Arabic Agent Skills</title>
+<meta name="description" content="13 مهارة وكلاء و14 أداة MCP للعربية والعامية المصرية، بأمثلة قبل/بعد حقيقية.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:920px;margin:0 auto;padding:24px 20px 60px;line-height:1.9;color:#16202a;background:#fbfcfe}
+h1{font-size:2.6rem;margin:.2em 0}h2{margin-top:2em;border-bottom:2px solid #0b5cad;padding-bottom:.2em}
+.lead{font-size:1.15rem;color:#33475b}.card{background:#fff;border:1px solid #dbe4ee;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.ba{grid-template-columns:1fr}}
+.before{background:#fdf2f2;border:1px solid #f0caca;border-radius:10px;padding:12px}.after{background:#effaf1;border:1px solid #bfe6c8;border-radius:10px;padding:12px}
+.tag{display:inline-block;background:#0b5cad;color:#fff;border-radius:999px;padding:1px 12px;font-size:.85rem}
+code,pre{direction:ltr;text-align:left;background:#0f1c2b;color:#d6f0ff;border-radius:10px;padding:12px;overflow:auto;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.skill{background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:14px}
+.skill b{color:#0b5cad}textarea{width:100%;box-sizing:border-box;border:1px solid #b9c9da;border-radius:10px;padding:12px;font-size:1rem;font-family:inherit}
+button{background:#0b5cad;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:1rem;cursor:pointer;margin:6px 0 6px 8px}
+.out{background:#effaf1;border:1px solid #bfe6c8;border-radius:10px;padding:12px;min-height:2em;white-space:pre-wrap}
+a{color:#0b5cad}.small{color:#5a6d80;font-size:.92rem}
+</style></head><body>
+<h1>مهارات <span dir="ltr">Maharat</span></h1>
+<p class="lead"><strong>13 مهارة وكلاء + 14 أداة MCP للعربية والعامية المصرية</strong> — الشغل اللي الأدوات العالمية لسه مش بتغطيه. مش وصف: شوف بنفسك قبل/بعد.</p>
+<p><a href="https://github.com/a01094283456-coder/maharat-arabic-agent-skills">المستودع على GitHub</a> · <a href="https://github.com/a01094283456-coder/maharat-arabic-agent-skills/releases">الإصدارات</a> · Apache-2.0 · © 2026 Ahmed Ahmed</p>
+
+<h2>جرّب بنفسك — أدوات شغالة في الصفحة</h2>
+<div class="card">
+<textarea id="inp" rows="2">أريد الذهاب الآن لأن السعر ١٢٥٠ جنيه والإجابةُ الصحيحة واضحة</textarea><br>
+<button onclick="run('egyptian')">حوّل لمصري</button>
+<button onclick="run('normalize')">طبّع للبحث</button>
+<button onclick="run('words')">المبلغ بالكلمات</button>
+<div class="out" id="out">النتيجة هتظهر هنا…</div>
+</div>
+
+<h2>قبل / بعد</h2>
+<div class="card"><span class="tag">اللهجة المصرية</span>
+<div class="ba"><div class="before"><b>قبل (فصحى مترجمة حرفيًا):</b><br>«أريد أن أذهب الآن لأنني لا أملك مالًا كافيًا، فهل يمكنك الانتظار قليلًا؟»</div>
+<div class="after"><b>بعد (مصري طبيعي):</b><br>«عايز أمشي دلوقتي عشان مش معايا فلوس كفاية، ممكن تستنى شوية؟»</div></div>
+<p class="small">المهارة بتعلّم الوكيل النفي (مش / ما…ش)، وبـ للحاضر، وهـ للمستقبل، وجدول 45 كلمة فصحى↔مصري.</p></div>
+
+<div class="card"><span class="tag">فواتير مصرية</span>
+<div class="ba"><div class="before"><b>قبل (نص فاتورة خام):</b><br>مطعم النيل — ٢ شاورما ١٨٠، عصير ٤٥، خدمة ١٢٪، ضريبة ١٤٪، الإجمالي ٢٨٨٫٦٣ جنيه</div>
+<div class="after"><b>بعد (حقول منظمة):</b><br><span dir="ltr">{"items":[{"name":"شاورما","qty":2,"total":180},{"name":"عصير","qty":1,"total":45}],"service_12pct":27,"vat_14pct":36.63,"total":288.63,"currency":"EGP"}</span></div></div>
+<p class="small">مع فحوص حسابية: المجموع + الخدمة + الضريبة = الإجمالي، والمبلغ بالحروف مرجع قانوني.</p></div>
+
+<div class="card"><span class="tag">تطبيع البحث</span>
+<div class="ba"><div class="before"><b>قبل:</b> «الإجابةُ الصحيحة» — البحث عن «الاجابه» مش هيلاقيها</div>
+<div class="after"><b>بعد:</b> «الاجابه الصحيحه» — تتطابق مهما اختلفت الهمزة والتاء المربوطة والتشكيل، والأصل محفوظ للعرض</div></div></div>
+
+<div class="card"><span class="tag">تصحيح خط اليد</span>
+<div class="ba"><div class="before"><b>إجابة طالب:</b> «المية بتتبخر لما تسخن وبتطلع بخار»</div>
+<div class="after"><b>تصحيح مسودة للمعلم:</b> 4/4 — المعنى مطابق للنموذج، العامية مقبولة في العلوم، بانتظار اعتماد المعلم. لا درجة نهائية تلقائيًا أبدًا.</div></div></div>
+
+<h2>المهارات الـ13</h2>
+<div class="grid" id="skills"></div>
+
+<h2>التثبيت</h2>
+<pre>git clone https://github.com/a01094283456-coder/maharat-arabic-agent-skills
+cd maharat-arabic-agent-skills
+./scripts/install.sh
+python3 -m unittest discover -s tests
+PYTHONPATH=src python3 -m maharat.mcp_server</pre>
+<p class="small">أمثلة مخترعة فقط — بلا بيانات طلاب أو مرضى أو عملاء حقيقية. الحقوق محفوظة: © 2026 Ahmed Ahmed، Apache-2.0 مع إلزام النسب وملف NOTICE.</p>
+<script>
+const skills=[["egyptian-dialect","العامية المصرية: قواعد ومفردات وتحويل"],["arabic-normalization","تطبيع النص للبحث وRAG"],["rtl-documents","مستندات RTL وBidi وPDF"],["arabic-rag","RAG عربي باستشهاد ورفض بلا دليل"],["whatsapp-arabic","قوالب واتساب مصرية جاهزة"],["egyptian-receipts","استخراج فواتير مصرية بفحوص حسابية"],["arabic-curriculum","مناهج وامتحانات مصرية"],["arabic-handwriting-grading","تصحيح خط يد بمراجعة المعلم"],["egyptian-voice-elderly","صوت مصري لكبار السن"],["arabic-evals","تقييم: استشهاد، رفض، لهجة، RTL"],["clinic-reception-arabic","استقبال عيادات: حجز بلا تشخيص"],["arabic-meeting-notes","محاضر اجتماعات: قرارات ومسؤولين"],["egyptian-commerce","تجارة واتساب: COD وإنستاباي وفوري"]];
+document.getElementById('skills').innerHTML=skills.map(s=>`<div class="skill"><b dir="ltr">${s[0]}</b><br>${s[1]}</div>`).join('');
+const lex={"أريد":"عايز","الآن":"دلوقتي","لأن":"عشان","لماذا":"ليه","أين":"فين","غدا":"بكره","مال":"فلوس","جدا":"أوي","ليس":"مش","هذا":"ده","الذي":"اللي","أيضا":"كمان","فقط":"بس","نعم":"أيوه","جيد":"كويس"};
+const ones=["","واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة","عشرة","حداشر","اتناشر","تلتاشر","أربعتاشر","خمستاشر","ستاشر","سبعتاشر","تمنتاشر","تسعتاشر"];
+const tens=["","","عشرين","تلاتين","أربعين","خمسين","ستين","سبعين","تمانين","تسعين"];
+const hund=["","مية","ميتين","تلتمية","ربعمية","خمسمية","ستمية","سبعمية","تمنمية","تسعمية"];
+function words(n){if(n===0)return"صفر";const u=x=>{let p=[];if(x>=100){p.push(hund[Math.floor(x/100)]);x%=100}if(x>=20){p.push(x%10?ones[x%10]+" و"+tens[Math.floor(x/10)]:tens[Math.floor(x/10)])}else if(x)p.push(ones[x]);return p.join(" و")};
+let m=Math.floor(n/1e6),t=Math.floor(n%1e6/1000),r=n%1000,p=[];
+if(m)p.push(m===1?"مليون":m===2?"اتنين مليون":u(m)+" مليون");
+if(t)p.push(t===1?"ألف":t===2?"ألفين":u(t)+" ألف");
+if(r)p.push(u(r));return p.join(" و")}
+function run(kind){let t=document.getElementById('inp').value,out=document.getElementById('out');
+if(kind==='egyptian'){out.textContent=t.split(/(\s+)/).map(w=>lex[w]||w).join('')}
+else if(kind==='normalize'){out.textContent=t.replace(/[\u064b-\u0652\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ئ/g,'ي').replace(/ؤ/g,'و')}
+else{let m=t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/\d[\d,]*/);
+out.textContent=m?words(parseInt(m[0].replace(/,/g,'')))+" جنيه":"مفيش مبلغ في النص"}}
+</script></body></html>
