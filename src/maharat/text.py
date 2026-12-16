@@ -86,6 +86,24 @@ def number_to_egyptian_words(n):
     if thousands: parts.append("ألف" if thousands==1 else "ألفين" if thousands==2 else under1000(thousands)+" ألف")
     if rest: parts.append(under1000(rest))
     return " و".join(parts)
+    """Egyptian-dialect words for integers 0..999,999,999 (for reading amounts aloud)."""
+    n=int(n)
+    if n==0: return "صفر"
+    if n<0 or n>999_999_999: raise ValueError("range 0..999999999")
+    def under1000(x):
+        parts=[]
+        if x>=100: parts.append(_HUNDREDS[x//100]); x%=100
+        if x>=20:
+            if x%10: parts.append(_ONES[x%10]+" و"+_TENS[x//10])
+            else: parts.append(_TENS[x//10])
+        elif x: parts.append(_ONES[x])
+        return " و".join(parts)
+    parts=[]
+    millions,rem=divmod(n,1_000_000); thousands,rest=divmod(rem,1000)
+    if millions: parts.append("مليون" if millions==1 else "اتنين مليون" if millions==2 else under1000(millions)+" مليون")
+    if thousands: parts.append("ألف" if thousands==1 else "ألفين" if thousands==2 else under1000(thousands)+" ألف")
+    if rest: parts.append(under1000(rest))
+    return " و".join(parts)
 
 def light_stem(text):
     """Very light stemmer for Arabic words (heuristic)."""
