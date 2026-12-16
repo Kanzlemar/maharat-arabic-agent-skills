@@ -52,11 +52,11 @@ def conjugate(verb,person="ana",tense="present"):
         return past+PAST_SUFFIX[person] if person!="howwa" else past
     stem=PERSON_PREFIX[person]+pres+PERSON_SUFFIX[person]
     if tense=="present": return "ب"+stem
-    if tense=="future": return "ه"+stem
+    if tense=="future": return "ه"+stem.replace("أ","ا",1) if person=="ana" else "ه"+stem
     if tense=="past_neg" and verb=="ذهب" and person=="ehna": return "ماروحناش"
     if tense=="past_neg": return "ما"+(past+PAST_SUFFIX[person] if person!="howwa" else past)+"ش"
     if tense=="present_neg": return "مش ب"+stem
-    if tense=="future_neg": return "مش ه"+stem
+    if tense=="future_neg": return "مش ه"+(stem.replace("أ","ا",1) if person=="ana" else stem)
     return None
 
 # MSA conjugated present forms -> (lemma, person)
