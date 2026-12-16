@@ -5,8 +5,8 @@
 ## المهارات (13)
 تطبيع النص العربي، العامية المصرية، مستندات RTL، RAG عربي، واتساب عربي، فواتير مصرية، مناهج تعليمية، تصحيح خط اليد بمراجعة المعلم، صوت مصري لكبار السن، تقييم عربي، استقبال عيادات، محاضر اجتماعات عربية، وتجارة مصرية على واتساب.
 
-## أدوات MCP (9)
-`normalize_arabic`، `dialect_hint`، `contains_arabic`، `strip_diacritics`، `arabic_ratio`، `bidi_wrap`، `convert_arabic_digits`، `slugify_arabic`، `extract_amounts`.
+## أدوات MCP (15)
+`normalize_arabic`، `dialect_hint`، `contains_arabic`، `strip_diacritics`، `arabic_ratio`، `bidi_wrap`، `convert_arabic_digits`، `slugify_arabic`، `extract_amounts`، `msa_to_egyptian_hint`، `number_to_egyptian_words`، `light_stem`، `tokenize_arabic`، `parse_arabic_date`، `extract_root` (محرك الجذور).
 
 ## التشغيل
 ```bash

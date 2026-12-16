@@ -23,7 +23,7 @@ Arabic is supported in many AI products. Egyptian dialect, RTL documents, Arabic
 
 ## Quick start
 ```bash
-git clone <repo-url>
+git clone https://github.com/a01094283456-coder/maharat-arabic-agent-skills
 cd maharat-arabic-agent-skills
 python3 -m unittest discover -s tests
 PYTHONPATH=src python3 -m maharat.mcp_server

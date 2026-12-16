@@ -4,5 +4,5 @@
 
 - Repository: https://github.com/a01094283456-coder/maharat-arabic-agent-skills
 - Skills: skills/ (13 SKILL.md folders)
-- MCP server: src/maharat/mcp_server.py (9 tools, dependency-free)
+- MCP server: src/maharat/mcp_server.py (15 tools, dependency-free)
 - License: Apache-2.0
