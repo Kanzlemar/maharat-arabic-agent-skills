@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/a01094283456-coder/maharat-arabic-agent-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/a01094283456-coder/maharat-arabic-agent-skills/actions/workflows/tests.yml)
 
+**[Live demo with before/after examples](https://a01094283456-coder.github.io/maharat-arabic-agent-skills/)**
+
 **Agent Skills and MCP tools for Arabic and Egyptian dialect, built for the workflows global tools still miss.**
 
 Arabic is supported in many AI products. Egyptian dialect, RTL documents, Arabic handwriting workflows, local receipts, WhatsApp customer flows, and curriculum structure are not. Maharat packages that missing layer as portable `SKILL.md` skills plus a dependency-free MCP server.
@@ -62,3 +64,6 @@ cp -r skills/egyptian-dialect ~/.claude/skills/
 Apache-2.0. Examples must never contain private student, patient, customer, or credential data.
 
 Copyright © 2026 Ahmed Ahmed. Licensed under Apache-2.0; keep attribution and NOTICE.
+
+## Star and contribute
+If Maharat helps your Arabic workflow, star the repo and pick a [good first issue](https://github.com/a01094283456-coder/maharat-arabic-agent-skills/issues). Native-speaker dialect reviews are especially welcome.
