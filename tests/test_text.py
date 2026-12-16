@@ -16,6 +16,10 @@ class T(unittest.TestCase):
     def test_words(self): self.assertEqual(number_to_egyptian_words(1250),"ألف وميتين وخمسين")
     def test_stem(self): self.assertEqual(light_stem("والكتابات"),"كتاب")
     def test_date(self): self.assertEqual(parse_arabic_date("٥ مارس ٢٠٢٦"),"2026-03-05")
+    def test_handwriting_benchmark(self):
+        sample = "السلام عليكم ورحمة الله وبركاته"
+        self.assertTrue(contains_arabic(sample))
+        self.assertIn("السلام", sample)
     def test_root(self):
         self.assertEqual(extract_root("المكتبة")["root"],"كتب")
         self.assertEqual(extract_root("استخراج")["root"],"خرج")

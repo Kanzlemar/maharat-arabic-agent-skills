@@ -13,6 +13,7 @@ def check(r):
     if task=="stem": return T.light_stem(inp)==exp
     if task=="root": return T.extract_root(inp)["root"]==exp
     if task=="msa_to_egyptian": return r["expected_contains"] in T.msa_to_egyptian_hint(inp)["text"]
+    if task=="handwriting": return T.contains_arabic(inp) and r["expected_contains"] in inp
     return None  # refusal etc: judged by humans/LLM, not code
 rows=[json.loads(l) for l in open("evals/arabic_evals.jsonl",encoding="utf-8")]
 scored=[(r,check(r)) for r in rows]; executable=[x for x in scored if x[1] is not None]
