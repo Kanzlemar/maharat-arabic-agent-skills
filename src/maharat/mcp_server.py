@@ -1,0 +1,24 @@
+
+"""Minimal dependency-free MCP-style JSON-RPC stdio server.
+Tools: normalize_arabic, dialect_hint, contains_arabic.
+"""
+import json, sys
+from .text import normalize_arabic, dialect_hint, contains_arabic
+TOOLS={"normalize_arabic":lambda a:{"normalized":normalize_arabic(a.get("text",""))},
+       "dialect_hint":lambda a:dialect_hint(a.get("text","")),
+       "contains_arabic":lambda a:{"contains_arabic":contains_arabic(a.get("text",""))}}
+def handle(req):
+    method=req.get("method"); rid=req.get("id")
+    if method=="tools/list":
+        return {"jsonrpc":"2.0","id":rid,"result":{"tools":[{"name":k,"description":k.replace("_"," "),"inputSchema":{"type":"object","properties":{"text":{"type":"string"}},"required":["text"]}} for k in TOOLS]}}
+    if method=="tools/call":
+        p=req.get("params",{}); name=p.get("name")
+        if name not in TOOLS: return {"jsonrpc":"2.0","id":rid,"error":{"code":-32602,"message":"unknown tool"}}
+        return {"jsonrpc":"2.0","id":rid,"result":{"content":[{"type":"text","text":json.dumps(TOOLS[name](p.get("arguments",{})),ensure_ascii=False)}]}}
+    if method=="initialize":
+        return {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"maharat-arabic","version":"0.1.0"},"capabilities":{"tools":{}}}}
+    return {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":"method not found"}}
+def main():
+    for line in sys.stdin:
+        if line.strip(): print(json.dumps(handle(json.loads(line)),ensure_ascii=False),flush=True)
+if __name__=="__main__": main()

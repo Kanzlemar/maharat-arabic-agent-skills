@@ -1,0 +1,14 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="maharat-arabic-agent-skills"
+version="0.1.0"
+description="Arabic and Egyptian-dialect Agent Skills and MCP tools"
+readme="README.md"
+requires-python=">=3.10"
+license={text="Apache-2.0"}
+[project.scripts]
+maharat-mcp="maharat.mcp_server:main"
+[tool.setuptools.packages.find]
+where=["src"]
