@@ -16,3 +16,6 @@ Use for clinic front-desk voice/WhatsApp: booking, rescheduling, reminders, dire
 
 ## Output
 Booking summary, confirmation message in dialect, reminder schedule, and escalation notes for staff.
+
+---
+Copyright © 2026 Ahmed Ahmed — Maharat, Apache-2.0. Keep attribution.

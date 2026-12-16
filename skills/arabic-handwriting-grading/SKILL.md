@@ -17,3 +17,6 @@ Use when a teacher photographs Arabic handwritten answers and wants draft marks.
 
 ## Output
 Per question: transcription, points earned/total, rubric citation, one-line feedback in simple Arabic, confidence, and items needing teacher review.
+
+---
+Copyright © 2026 Ahmed Ahmed — Maharat, Apache-2.0. Keep attribution.

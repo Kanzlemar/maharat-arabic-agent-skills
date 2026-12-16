@@ -15,3 +15,6 @@ Use for Arabic, Egyptian-dialect, or mixed Arabic-English meetings.
 
 ## Output
 Summary, decisions list, action table (owner, task, deadline), open questions, and unclear segments with timestamps.
+
+---
+Copyright © 2026 Ahmed Ahmed — Maharat, Apache-2.0. Keep attribution.

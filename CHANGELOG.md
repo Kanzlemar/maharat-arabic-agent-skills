@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.1 — 2026-12-16
+- Rights preservation: NOTICE, COPYRIGHT.md, copyright attribution in every skill and README
+
 ## v1.0.0 — 2026-12-16
 - Complete package: SECURITY, CODE_OF_CONDUCT, PR template, Dependabot, CITATION, llms.txt
 - MCP registry server.json, Claude plugin manifest, GitHub Pages site in docs/

@@ -16,3 +16,6 @@ Use for small Egyptian shops selling through WhatsApp.
 
 ## Output
 Catalog message, order summary, payment instructions, delivery updates, and a structured order record.
+
+---
+Copyright © 2026 Ahmed Ahmed — Maharat, Apache-2.0. Keep attribution.

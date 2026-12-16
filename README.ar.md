@@ -18,3 +18,5 @@ PYTHONPATH=src python3 -m maharat.mcp_server
 ```
 
 الترخيص Apache-2.0. الأمثلة مخترعة دائمًا، بلا بيانات طلاب أو مرضى أو عملاء حقيقية.
+
+Copyright © 2026 Ahmed Ahmed. Licensed under Apache-2.0; keep attribution and NOTICE.

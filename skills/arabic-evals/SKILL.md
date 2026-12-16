@@ -17,3 +17,6 @@ Use to test Arabic, Egyptian-dialect, RAG, and RTL outputs before release.
 
 ## Output
 Pass/fail per check with the failing examples, counts, and the smallest fix that closes each failure. Never round a partial pass up to a pass.
+
+---
+Copyright © 2026 Ahmed Ahmed — Maharat, Apache-2.0. Keep attribution.

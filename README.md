@@ -55,3 +55,5 @@ cp -r skills/egyptian-dialect ~/.claude/skills/
 
 ## License
 Apache-2.0. Examples must never contain private student, patient, customer, or credential data.
+
+Copyright © 2026 Ahmed Ahmed. Licensed under Apache-2.0; keep attribution and NOTICE.

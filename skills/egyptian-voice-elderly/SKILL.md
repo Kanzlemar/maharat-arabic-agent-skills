@@ -17,3 +17,6 @@ Use for voice-first Arabic services for people who cannot or prefer not to read.
 
 ## Output
 Short spoken script, confirmation question, escalation path, and a plain-text summary for a family member if authorised.
+
+---
+Copyright © 2026 Ahmed Ahmed — Maharat, Apache-2.0. Keep attribution.

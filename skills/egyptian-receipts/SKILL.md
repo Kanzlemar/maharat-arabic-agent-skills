@@ -17,3 +17,6 @@ description: Extract structured data from Egyptian receipts and invoices, includ
 - Numbers, dates, names, and units are unchanged unless conversion was requested.
 - Mixed Arabic-English terms are placed so the sentence reads correctly right-to-left.
 - The result is usable without exposing credentials or personal data.
+
+---
+Copyright © 2026 Ahmed Ahmed — Maharat, Apache-2.0. Keep attribution.
