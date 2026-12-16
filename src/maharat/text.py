@@ -1,5 +1,9 @@
 
 import re, unicodedata
+try:
+    from .verbs import conjugate, MSA_FORMS
+except ImportError:
+    from verbs import conjugate, MSA_FORMS
 _DIACRITICS=re.compile(r"[\u064b-\u0652\u0670\u0640]")
 _EGYPTIAN={"عايز","عاوز","كده","ازيك","إزيك","علشان","عشان","دلوقتي","اوي","أوي","مش","ليه","فين","امتى","إمتى","بتاع","كمان","لسه","خلاص","تمام","بكره","هروح","إمبارح","النهارده","أيوه","مفيش","عشان"}
 def contains_arabic(text): return bool(re.search(r"[\u0600-\u06ff]", text or ""))
@@ -62,13 +66,13 @@ def msa_to_egyptian_hint(text):
         base=m.group(2)[2:]; rep=_EGYPTIAN_LEXICON.get(base,base)
         return "ال"+rep+" "+("دي" if m.group(1)=="هذه" else "ده")
     t=re.sub(r"(هذا|هذه)\s+(ال[\u0600-\u06ff]+)",demo,t)
-    t=re.sub(r"(^|\s)لم\s+(\S+)",lambda m:m.group(1)+_PAST_NEG[m.group(2)] if m.group(2) in _PAST_NEG else m.group(0),t)
-    t=re.sub(r"(^|\s)لن\s+(\S+)",lambda m:m.group(1)+"مش "+_FUT[m.group(2)] if m.group(2) in _FUT else m.group(0),t)
+    t=re.sub(r"(^|\s)لم\s+(\S+)",lambda m:m.group(1)+(conjugate(*MSA_FORMS[m.group(2)],"past_neg") if m.group(2) in MSA_FORMS else _PAST_NEG[m.group(2)]) if (m.group(2) in MSA_FORMS or m.group(2) in _PAST_NEG) else m.group(0),t)
+    t=re.sub(r"(^|\s)لن\s+(\S+)",lambda m:m.group(1)+(conjugate(*MSA_FORMS[m.group(2)],"future_neg") if m.group(2) in MSA_FORMS else "مش "+_FUT[m.group(2)]) if (m.group(2) in MSA_FORMS or m.group(2) in _FUT) else m.group(0),t)
     t=re.sub(r"(^|\s)لا\s+(\S+)",lambda m:m.group(1)+"مش "+_EGYPTIAN_LEXICON.get(m.group(2),m.group(2)),t)
-    t=re.sub(r"(^|\s)سوف\s+(\S+)",lambda m:m.group(1)+_FUT[m.group(2)] if m.group(2) in _FUT else m.group(0),t)
+    t=re.sub(r"(^|\s)سوف\s+(\S+)",lambda m:m.group(1)+(conjugate(*MSA_FORMS[m.group(2)],"future") if m.group(2) in MSA_FORMS else _FUT[m.group(2)]) if (m.group(2) in MSA_FORMS or m.group(2) in _FUT) else m.group(0),t)
     def _sa(m):
         v=m.group(2)[1:]
-        return m.group(1)+_FUT[v] if v in _FUT else m.group(0)
+        return m.group(1)+(conjugate(*MSA_FORMS[v],"future") if v in MSA_FORMS else _FUT[v]) if (v in MSA_FORMS or v in _FUT) else m.group(0)
     t=re.sub(r"(^|\s)(س[\u0600-\u06ff]+)(?=$|\s|[؟?،,.!؛:])",_sa,t)
     t=re.sub(r'(عايز|عايزين|لازم|أقدر|يقدر) أن ',r'\1 ',t)
     out=[]
