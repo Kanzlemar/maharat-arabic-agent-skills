@@ -24,15 +24,33 @@ TOOLS={"normalize_arabic":lambda a:{"normalized":normalize_arabic(a.get("text","
 def handle(req):
     method=req.get("method"); rid=req.get("id")
     if method=="tools/list":
-        return {"jsonrpc":"2.0","id":rid,"result":{"tools":[{"name":k,"description":k.replace("_"," "),"inputSchema":{"type":"object","properties":{"text":{"type":"string"}},"required":["text"]}} for k in TOOLS]}}
+        schemas={
+         "conjugate_egyptian":{"type":"object","properties":{"verb":{"type":"string"},"person":{"type":"string","enum":["ana","enta","enti","howwa","heyya","ehna","ento","homma"]},"tense":{"type":"string","enum":["present","future","past","past_neg","present_neg","future_neg"]}},"required":["verb"]},
+         "number_to_egyptian_words":{"type":"object","properties":{"number":{"type":"integer"}},"required":["number"]},
+         "bidi_wrap":{"type":"object","properties":{"text":{"type":"string"},"direction":{"type":"string","enum":["rtl","ltr"]}},"required":["text"]}}
+        default={"type":"object","properties":{"text":{"type":"string"}},"required":["text"]}
+        return {"jsonrpc":"2.0","id":rid,"result":{"tools":[{"name":k,"description":k.replace("_"," "),"inputSchema":schemas.get(k,default)} for k in TOOLS]}}
     if method=="tools/call":
         p=req.get("params",{}); name=p.get("name")
         if name not in TOOLS: return {"jsonrpc":"2.0","id":rid,"error":{"code":-32602,"message":"unknown tool"}}
-        return {"jsonrpc":"2.0","id":rid,"result":{"content":[{"type":"text","text":json.dumps(TOOLS[name](p.get("arguments",{})),ensure_ascii=False)}]}}
+        try:
+            result=TOOLS[name](p.get("arguments",{}) or {})
+        except Exception as e:
+            return {"jsonrpc":"2.0","id":rid,"error":{"code":-32602,"message":f"invalid arguments for {name}: {e}"}}
+        return {"jsonrpc":"2.0","id":rid,"result":{"content":[{"type":"text","text":json.dumps(result,ensure_ascii=False)}]}}
     if method=="initialize":
-        return {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"maharat-arabic","version":"3.0.0"},"capabilities":{"tools":{}}}}
+        return {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"maharat-arabic","version":"3.0.1"},"capabilities":{"tools":{}}}}
     return {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":"method not found"}}
 def main():
     for line in sys.stdin:
-        if line.strip(): print(json.dumps(handle(json.loads(line)),ensure_ascii=False),flush=True)
+        if not line.strip(): continue
+        try:
+            req=json.loads(line)
+        except Exception:
+            print(json.dumps({"jsonrpc":"2.0","id":None,"error":{"code":-32700,"message":"parse error"}},ensure_ascii=False),flush=True); continue
+        try:
+            resp=handle(req)
+        except Exception as e:
+            resp={"jsonrpc":"2.0","id":req.get("id"),"error":{"code":-32603,"message":str(e)}}
+        print(json.dumps(resp,ensure_ascii=False),flush=True)
 if __name__=="__main__": main()

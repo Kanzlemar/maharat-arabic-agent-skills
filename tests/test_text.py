@@ -38,3 +38,7 @@ class DialectRegression(unittest.TestCase):
     def test_struct(self):
         for src,exp in self.STRUCT.items():
             self.assertEqual(msa_to_egyptian_hint(src)["text"],exp,src)
+    AN={"ماذا تريد أن تفعل؟":"إيه عايز تعمل؟","أريد أن آكل شيئا":"عايز آكل حاجة","تريد أن تلعب":"عايز تلعب","هي تريد أن تذهب":"هي عايزة تروح","يجب أن تدرس":"لازم تذاكر","أستطيع أن أفعل":"أقدر أعمل"}
+    def test_an(self):
+        for src,exp in self.AN.items():
+            self.assertEqual(msa_to_egyptian_hint(src)["text"],exp,src)
