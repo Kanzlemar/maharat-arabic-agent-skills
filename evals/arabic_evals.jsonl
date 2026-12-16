@@ -77,7 +77,7 @@
 {"id": "words-x333", "task": "number_words", "input": 333, "expected": "تلتمية وتلاتة وتلاتين"}
 {"id": "words-x777", "task": "number_words", "input": 777, "expected": "سبعمية وسبعة وسبعين"}
 {"id": "words-x2026", "task": "number_words", "input": 2026, "expected": "ألفين وستة وعشرين"}
-{"id": "words-x5000", "task": "number_words", "input": 5000, "expected": "خمسة ألف"}
+{"id": "words-x5000", "task": "number_words", "input": 5000, "expected": "خمسة آلاف"}
 {"id": "words-x12345", "task": "number_words", "input": 12345, "expected": "اتناشر ألف وتلتمية وخمسة وأربعين"}
 {"id": "words-x99999", "task": "number_words", "input": 99999, "expected": "تسعة وتسعين ألف وتسعمية وتسعة وتسعين"}
 {"id": "words-x250000", "task": "number_words", "input": 250000, "expected": "ميتين وخمسين ألف"}

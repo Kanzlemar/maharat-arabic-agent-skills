@@ -1,5 +1,8 @@
 # Changelog
 
+## v3.2.0 — 2026-12-16
+- Conjugation wired into sentences (present بـ, past), amounts thousands fix, date validation+ISO, number words آلاف/مليونين + float rejection, real MCP tool descriptions, type coercion, conjugate argument validation
+
 ## v3.1.0 — 2026-12-16
 - Deep-audit fixes: ana conjugation (بروح/هروح, past راح/راحوا), JS/Python parity check in CI, eval dedup + sentence-level dialect evals (141 total), verbs/MCP tests, fake verb keys removed, MSA_FORMS أكل fix, __init__ exports all tools, install.sh backs up instead of rm -rf, CI script regex non-greedy
 ## v3.0.1 — 2026-12-16
