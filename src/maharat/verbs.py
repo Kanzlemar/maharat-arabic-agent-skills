@@ -44,20 +44,35 @@ VERBS.update({"فعل":("عمل","عمل"),
 PERSON_PREFIX={"ana":"","enta":"ت","enti":"ت","howwa":"ي","heyya":"ت","ehna":"ن","ento":"ت","homma":"ي"}
 PERSON_SUFFIX={"ana":"","enta":"","enti":"ي","howwa":"","heyya":"","ehna":"","ento":"وا","homma":"وا"}
 PAST_SUFFIX={"ana":"ت","enta":"ت","enti":"تي","howwa":"","heyya":"ت","ehna":"نا","ento":"توا","homma":"وا"}
+PAST_OVERRIDES={
+ "جاء":{"ana":"جيت","enta":"جيت","enti":"جيتي","howwa":"جه","heyya":"جت","ehna":"جينا","ento":"جيتوا","homma":"جم"},
+ "أعطى":{"ana":"اديت","enta":"اديت","enti":"اديتي","howwa":"ادى","heyya":"ادت","ehna":"ادينا","ento":"اديتوا","homma":"ادوا"},
+ "اشترى":{"ana":"اشتريت","enta":"اشتريت","enti":"اشتريتي","howwa":"اشترى","heyya":"اشترت","ehna":"اشترينا","ento":"اشتريتوا","homma":"اشتروا"},
+ "انتظر":{"ana":"استنيت","enta":"استنيت","enti":"استنيتي","howwa":"استنى","heyya":"استنت","ehna":"استنينا","ento":"استنيتوا","homma":"استنوا"},
+ "غنى":{"heyya":"غنت"},"بنى":{"heyya":"بنت"},"نسى":{"heyya":"نست"},
+}
+PRESENT_OVERRIDES={"جاء":{"ana":"باجي","enta":"بتيجي","enti":"بتيجي","howwa":"بيجي","heyya":"بتيجي","ehna":"بنيجي","ento":"بتيجوا","homma":"بييجوا"}}
 def conjugate(verb,person="ana",tense="present"):
     """Conjugate an MSA verb lemma into Egyptian. Returns None if unknown (never invent)."""
     if verb not in VERBS or person not in PERSON_PREFIX: return None
     pres,past=VERBS[verb]
     past_full={"رح":"راح","عم":"عام","شف":"شاف","قل":"قال","زر":"زار","نم":"نام","بع":"باع","كل":"كل"}.get(past,past)
     if tense=="past":
+        if verb in PAST_OVERRIDES and person in PAST_OVERRIDES[verb]: return PAST_OVERRIDES[verb][person]
+        if person=="heyya" and past in ("رح","عم","شف","قل","زر","نم","بع"): return past_full+"ت"
         return {"howwa":past_full,"homma":past_full+"وا"}.get(person,past+PAST_SUFFIX[person])
-    stem=PERSON_PREFIX[person]+pres+PERSON_SUFFIX[person]
-    if tense=="present": return "ب"+stem
+    _suf=PERSON_SUFFIX[person]
+    _pres=pres[:-1] if (_suf=="وا" and pres[-1:] in "يى") or (_suf=="ي" and pres.endswith("ي")) else pres
+    stem=PERSON_PREFIX[person]+_pres+_suf
+    if tense=="present":
+        if verb in PRESENT_OVERRIDES: return PRESENT_OVERRIDES[verb][person]
+        return "ب"+stem
     if tense=="future": return "ه"+stem.replace("أ","ا",1) if person=="ana" else "ه"+stem
     if tense=="past_neg" and verb=="ذهب" and person=="ehna": return "ماروحناش"
     if tense=="past_neg":
         if person=="homma": return "ما"+past_full+"وش"
         if person=="howwa": return "ما"+past_full+"ش"
+        if person=="heyya" and past in ("رح","عم","شف","قل","زر","نم","بع"): return "ما"+past_full+"تش"
         return "ما"+past+PAST_SUFFIX[person]+"ش"
     if tense=="present_neg": return "مش ب"+stem
     if tense=="future_neg": return "مش ه"+(stem.replace("أ","ا",1) if person=="ana" else stem)
@@ -79,4 +94,7 @@ MSA_FORMS.update({"أفعل":("فعل","ana"),"تفعل":("فعل","enta"),"يف
 "أرى":("رأى","ana"),"يرى":("رأى","howwa"),"أقول":("قال","ana"),"يقول":("قال","howwa"),
 "أجيء":("جاء","ana"),"يجيء":("جاء","howwa"),"أشتري":("اشترى","ana"),"يشتري":("اشترى","howwa"),
 "أعطي":("أعطى","ana"),"يعطي":("أعطى","howwa"),"أنسى":("نسى","ana"),"ينسى":("نسى","howwa"),
-"أسبح":("سبح","ana"),"يسبح":("سبح","howwa"),"نسبح":("سبح","ehna"),"تسبح":("سبح","enta")})
+"أسبح":("سبح","ana"),"يسبح":("سبح","howwa"),"نسبح":("سبح","ehna"),"تسبح":("سبح","enta"),
+"يحب":("أحب","howwa"),"تحب":("أحب","enta"),"نحب":("أحب","ehna"),
+"يأخذ":("أخذ","howwa"),"تأخذ":("أخذ","enta"),"نأخذ":("أخذ","ehna"),"آخذ":("أخذ","ana"),
+"يغلق":("أغلق","howwa"),"يرسل":("أرسل","howwa"),"يجيب":("أجاب","howwa"),"يمسك":("أمسك","howwa"),"ينكر":("أنكر","howwa")})

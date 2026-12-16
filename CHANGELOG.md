@@ -1,5 +1,8 @@
 # Changelog
 
+## v3.2.1 — 2026-12-16
+- Adversarial fixes: feminine/hollow past (هي راحت), irregular جاء/أعطى/اشترى, هو بيحب, هو اشتغل, malformed amounts rejected, JS/Python parity 60 sentences.
+
 ## v3.2.0 — 2026-12-16
 - Conjugation wired into sentences (present بـ, past), amounts thousands fix, date validation+ISO, number words آلاف/مليونين + float rejection, real MCP tool descriptions, type coercion, conjugate argument validation
 
