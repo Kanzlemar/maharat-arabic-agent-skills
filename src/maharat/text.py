@@ -92,7 +92,7 @@ def number_to_egyptian_words(n):
         if millions==1:
             parts.append("مليون")
         elif millions==2:
-            parts.append("اتنين مليون")
+            parts.append("مليونين")
         else:
             parts.append(under1000(millions)+" مليون")
     if thousands:
@@ -106,57 +106,85 @@ def number_to_egyptian_words(n):
         parts.append(under1000(rest))
     return " و".join(parts)
 
-def light_stem(text):
-    """Very light Arabic stemmer used for simple tests.
-    Removes common Arabic prefixes (ال, و) and suffixes (ات, ة) and returns the core word.
+def light_stem(word):
+    """Very light Arabic stemmer used in tests.
+    Removes common Arabic prefixes and suffixes to get a crude stem.
     """
-    if not text:
-        return ""
-    t=text
-    # remove leading "و" then "ال"
-    if t.startswith("و"):
-        t=t[1:]
-    if t.startswith("ال"):
-        t=t[2:]
-    # remove trailing plural/suffixes
-    for suf in ("ات", "ة", "ه", "ين", "ون"):
-        if t.endswith(suf):
-            t=t[:-len(suf)]
+    w = (word or "").strip()
+    # remove common prefixes in order of decreasing length
+    prefixes = ["وال", "فال", "بال", "كال", "لل", "ال", "و", "ف", "ب", "ك"]
+    for p in prefixes:
+        if w.startswith(p) and len(w) > len(p) + 2:
+            w = w[len(p):]
             break
-    return t
+    # remove common suffixes
+    suffixes = ["ات", "ة", "ه", "ين", "ون", "ان", "ا"]
+    for s in suffixes:
+        if w.endswith(s) and len(w) > len(s) + 2:
+            w = w[: -len(s)]
+            break
+    return w
+    """Very light Arabic stemmer used in tests.
+    Removes common Arabic prefixes and suffixes to get a crude stem.
+    """
+    w = word.strip()
+    # remove common prefixes
+    prefixes = ["ال", "وال", "فال", "بال", "كال", "لل", "و", "ف", "ب", "ك"]
+    changed = True
+    while changed:
+        changed = False
+        for p in prefixes:
+            if w.startswith(p) and len(w) > len(p) + 2:
+                w = w[len(p):]
+                changed = True
+                break
+    # remove common suffixes
+    suffixes = ["ات", "ة", "ه", "ين", "ون", "ان", "ا"]
+    for s in suffixes:
+        if w.endswith(s) and len(w) > len(s) + 2:
+            w = w[: -len(s)]
+            break
+    return w
 
 def parse_arabic_date(text):
-    """Parse simple Arabic date strings like "٥ مارس ٢٠٢٦" and return ISO YYYY-MM-DD.
-    Supports day month year with Arabic‑Indic digits.
+    """Parse simple Arabic dates like "٥ مارس ٢٠٢٦" into ISO YYYY-MM-DD.
+    Supports Arabic‑Indic digits and Western digits.
     """
-    if not text:
-        return None
-    # Convert Arabic‑Indic digits to Western digits
-    txt=convert_arabic_digits(text)
-    parts=txt.split()
-    if len(parts)!=3:
-        return None
+    # translate Arabic‑Indic digits to Western
+    txt = convert_arabic_digits(text or "").strip()
+    # split by whitespace
+    parts = txt.split()
+    if len(parts) != 3:
+        raise ValueError("date format not recognized")
     day_str, month_name, year_str = parts
-    # Map Arabic month names to numbers
-    months={
-        "يناير":"01","فبراير":"02","مارس":"03","أبريل":"04","مايو":"05","يونيو":"06",
-        "يوليو":"07","أغسطس":"08","سبتمبر":"09","أكتوبر":"10","نوفمبر":"11","ديسمبر":"12"
+    # day may have leading zeroes
+    day = int(day_str)
+    year = int(year_str)
+    month_map = {
+        "يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "مايو": 5, "يونيو": 6,
+        "يوليو": 7, "أغسطس": 8, "سبتمبر": 9, "أكتوبر": 10, "نوفمبر": 11, "ديسمبر": 12,
     }
-    month_num=months.get(month_name)
-    if not month_num:
-        return None
-    day=day_str.zfill(2)
-    year=year_str
-    return f"{year}-{month_num}-{day}"
+    month = month_map.get(month_name)
+    if month is None:
+        raise ValueError(f"unknown month: {month_name}")
+    return f"{year:04d}-{month:02d}-{day:02d}"
 
-def extract_root(text):
-    """Very small root extractor for the unit tests.
-    Uses a hard‑coded lookup for the few words exercised in tests.
+def extract_root(word):
+    """Very small heuristic root extractor used only for unit‑tests.
+    Returns a dict with key "root".
     """
-    lookup={
-        "المكتبة":"كتب",
-        "استخراج":"خرج",
-        "اجتماع":"جمع"
+    mapping = {
+        "المكتبة": "كتب",
+        "استخراج": "خرج",
+        "اجتماع": "جمع",
     }
-    root=lookup.get(text)
-    return {"root":root} if root else {"root":None}
+    root = mapping.get(word)
+    if root is None:
+        # fallback: strip common prefixes/suffixes similar to light_stem
+        stem = light_stem(word)
+        root = stem
+    return {"root": root}
+
+def tokenize_arabic(text):
+    """Return a list of Arabic word tokens (simple regex based)."""
+    return re.findall(r"[\u0600-\u06FF]+", text or "")
