@@ -1,7 +1,7 @@
 
 import re, unicodedata
 _DIACRITICS=re.compile(r"[\u064b-\u0652\u0670\u0640]")
-_EGYPTIAN={"عايز","عاوز","كده","ازيك","إزيك","علشان","عشان","دلوقتي","اوي","أوي","مش","ليه","فين","امتى","إمتى","بتاع","كمان","لسه","خلاص","تمام"}
+_EGYPTIAN={"عايز","عاوز","كده","ازيك","إزيك","علشان","عشان","دلوقتي","اوي","أوي","مش","ليه","فين","امتى","إمتى","بتاع","كمان","لسه","خلاص","تمام","بكره","هروح","إمبارح","النهارده","أيوه","مفيش","عشان"}
 def contains_arabic(text): return bool(re.search(r"[\u0600-\u06ff]", text or ""))
 def normalize_arabic(text, *, strip_diacritics=True, normalize_alef=True, normalize_ya=True):
     """Return a search-friendly Arabic form. Keep the original for display."""
@@ -9,7 +9,7 @@ def normalize_arabic(text, *, strip_diacritics=True, normalize_alef=True, normal
     if strip_diacritics: out=_DIACRITICS.sub("", out)
     if normalize_alef: out=re.sub(r"[إأآٱ]", "ا", out)
     if normalize_ya: out=out.replace("ى", "ي")
-    out=out.replace("ة", "ه")
+    out=out.replace("ة", "ه").replace("ئ","ي").replace("ؤ","و")
     return re.sub(r"\s+", " ", out).strip()
 def dialect_hint(text):
     """Heuristic only: returns egyptian, arabic, or unknown with matched markers."""
@@ -33,7 +33,7 @@ def bidi_wrap(text, direction="rtl"):
     start="\u2067" if direction=="rtl" else "\u2066"
     return start+(text or "")+"\u2069"
 
-_ARABIC_DIGITS=str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹","01234567890123456789")
+_ARABIC_DIGITS=str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫٬","01234567890123456789.,")
 def convert_arabic_digits(text):
     """Convert Arabic-Indic and Eastern Arabic digits to Western digits."""
     return (text or "").translate(_ARABIC_DIGITS)
@@ -46,3 +46,59 @@ def extract_amounts(text):
     """Extract simple money amounts with currency words (heuristic)."""
     t=convert_arabic_digits(text or "")
     return [{"amount":m.group(1).replace(",",""),"currency":m.group(2)} for m in re.finditer(r"([0-9]+(?:[.,][0-9]+)?)\s*(جنيه|ج\.م|ريال|درهم|دولار|EGP|SAR|AED|USD)",t)]
+
+# --- v2 substantive tools ---
+_EGYPTIAN_LEXICON={"ماذا":"إيه","لماذا":"ليه","أين":"فين","متى":"إمتى","كيف":"إزاي","الآن":"دلوقتي","جدا":"أوي","أريد":"عايز","يريد":"عايز","ليس":"مش","لا يوجد":"مفيش","يوجد":"فيه","هذا":"ده","هذه":"دي","ذلك":"ده","الذي":"اللي","التي":"اللي","أيضا":"كمان","فقط":"بس","حسنا":"تمام","نعم":"أيوه","غدا":"بكره","أمس":"إمبارح","اليوم":"النهارده","قليلا":"شوية","كثيرا":"كتير","سوف":"هـ","سأذهب":"هروح","أذهب":"بروح","جيد":"كويس","سيئ":"وحش","كبير":"كبير","صغير":"صغير","رجل":"راجل","امرأة":"ست","طفل":"عيل","مال":"فلوس","طعام":"أكل","ماء":"مية","سيارة":"عربية","هاتف":"موبايل","عمل":"شغل","منزل":"بيت"}
+def msa_to_egyptian_hint(text):
+    """Word-level MSA->Egyptian substitutions (hint, not full translation)."""
+    out=[]; changed=[]
+    for tok in re.findall(r"[\u0600-\u06ff]+|[^\u0600-\u06ff]+", text or ""):
+        if tok in _EGYPTIAN_LEXICON:
+            out.append(_EGYPTIAN_LEXICON[tok]); changed.append({"from":tok,"to":_EGYPTIAN_LEXICON[tok]})
+        else: out.append(tok)
+    return {"text":"".join(out),"substitutions":changed,"note":"lexical hint only; grammar (negation, بـ/هـ prefixes) needs rewriting"}
+_ONES=["","واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة","عشرة","حداشر","اتناشر","تلتاشر","أربعتاشر","خمستاشر","ستاشر","سبعتاشر","تمنتاشر","تسعتاشر"]
+_TENS=["","","عشرين","تلاتين","أربعين","خمسين","ستين","سبعين","تمانين","تسعين"]
+_HUNDREDS=["","مية","ميتين","تلتمية","ربعمية","خمسمية","ستمية","سبعمية","تمنمية","تسعمية"]
+def number_to_egyptian_words(n):
+    """Egyptian-dialect words for integers 0..999,999,999 (for reading amounts aloud)."""
+    n=int(n)
+    if n==0: return "صفر"
+    if n<0 or n>999_999_999: raise ValueError("range 0..999999999")
+    def under1000(x):
+        parts=[]
+        if x>=100: parts.append(_HUNDREDS[x//100]); x%=100
+        if x>=20:
+            if x%10: parts.append(_ONES[x%10]+" و"+_TENS[x//10])
+            else: parts.append(_TENS[x//10])
+        elif x: parts.append(_ONES[x])
+        return " و".join(parts)
+    parts=[]
+    millions,rem=divmod(n,1_000_000); thousands,rest=divmod(rem,1000)
+    if millions: parts.append("مليون" if millions==1 else "اتنين مليون" if millions==2 else under1000(millions)+" مليون")
+    if thousands: parts.append("ألف" if thousands==1 else "ألفين" if thousands==2 else under1000(thousands)+" ألف")
+    if rest: parts.append(under1000(rest))
+    return " و".join(parts)
+_PREFIXES=["وال","بال","كال","فال","لل","ال","و","ب","ل","ف","ك","س"]
+_SUFFIXES=["هما","كما","نا","كم","هم","ها","ه","ك","ي","ون","ين","ات","ان","ة","ت"]
+def light_stem(word):
+    """Light Arabic stemmer: strips common prefixes/suffixes, keeps >=3 letters."""
+    w=normalize_arabic(word)
+    for p in _PREFIXES:
+        if w.startswith(p) and len(w)-len(p)>=3: w=w[len(p):]; break
+    for s in _SUFFIXES:
+        if w.endswith(s) and len(w)-len(s)>=3: w=w[:-len(s)]; break
+    return w
+def tokenize_arabic(text):
+    """Tokens with normalized form and light stem, for search indexing."""
+    return [{"token":t,"normalized":normalize_arabic(t),"stem":light_stem(t)} for t in re.findall(r"[\u0600-\u06ff]+", text or "")]
+_MONTHS={"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"ابريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,"اغسطس":8,"سبتمبر":9,"أكتوبر":10,"اكتوبر":10,"نوفمبر":11,"ديسمبر":12}
+def parse_arabic_date(text):
+    """Parse '٥ مارس ٢٠٢٦' or '5/3/2026' to ISO date, else None."""
+    t=convert_arabic_digits(text or "")
+    m=re.search(r"(\d{1,2})\s+([\u0600-\u06ff]+)\s+(\d{4})",t)
+    if m and m.group(2) in _MONTHS:
+        return f"{m.group(3)}-{_MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+    m=re.search(r"(\d{1,2})[/-](\d{1,2})[/-](\d{4})",t)
+    if m: return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    return None

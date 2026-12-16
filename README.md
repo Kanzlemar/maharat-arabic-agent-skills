@@ -46,6 +46,10 @@ cp -r skills/egyptian-dialect ~/.claude/skills/
 - `convert_arabic_digits` — Arabic-Indic digits to Western digits
 - `slugify_arabic` — URL-safe slugs keeping Arabic letters
 - `extract_amounts` — simple money amount extraction with currency words
+- `msa_to_egyptian_hint` — lexical MSA→Egyptian substitutions
+- `number_to_egyptian_words` — amounts in Egyptian words, for reading aloud
+- `light_stem` / `tokenize_arabic` — Arabic search indexing
+- `parse_arabic_date` — Arabic month/digit dates to ISO
 
 ## Roadmap
 - Handwriting grading benchmark with teacher-verified data

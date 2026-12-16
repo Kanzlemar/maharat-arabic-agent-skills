@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.0 — 2026-12-16
+- All 13 skills rewritten with deep unique content: 282 → 2,009 lines (vocabulary tables, verbatim scripts, worked examples, schemas, rubrics)
+- 5 new MCP tools (14 total): MSA→Egyptian lexicon, Egyptian number words, light stemmer, tokenizer, Arabic date parser
+- Eval set expanded to 120 items with an executable runner (110/110 passing)
+
 ## v1.0.1 — 2026-12-16
 - Rights preservation: NOTICE, COPYRIGHT.md, copyright attribution in every skill and README
 

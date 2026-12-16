@@ -1,7 +1,7 @@
 
 import sys, unittest
 sys.path.insert(0,"src")
-from maharat.text import normalize_arabic, dialect_hint, contains_arabic, strip_diacritics, arabic_ratio, bidi_wrap, convert_arabic_digits, slugify_arabic, extract_amounts
+from maharat.text import normalize_arabic, dialect_hint, contains_arabic, strip_diacritics, arabic_ratio, bidi_wrap, convert_arabic_digits, slugify_arabic, extract_amounts, msa_to_egyptian_hint, number_to_egyptian_words, light_stem, parse_arabic_date
 class T(unittest.TestCase):
     def test_normalize(self): self.assertEqual(normalize_arabic("الإجابةُ الصحيحة"),"الاجابه الصحيحه")
     def test_dialect(self): self.assertEqual(dialect_hint("عايز اعرف كده ليه")["dialect"],"egyptian")
@@ -12,4 +12,8 @@ class T(unittest.TestCase):
     def test_digits(self): self.assertEqual(convert_arabic_digits("السعر ١٢٥ جنيه"),"السعر 125 جنيه")
     def test_slug(self): self.assertEqual(slugify_arabic("درس الرياضيات ٣"),"درس-الرياضيات-3")
     def test_amounts(self): self.assertEqual(extract_amounts("الإجمالي 1,250 جنيه و50 ريال"),[{"amount":"1250","currency":"جنيه"},{"amount":"50","currency":"ريال"}])
+    def test_lexicon(self): self.assertIn("عايز",msa_to_egyptian_hint("أريد الذهاب الآن")["text"])
+    def test_words(self): self.assertEqual(number_to_egyptian_words(1250),"ألف وميتين وخمسين")
+    def test_stem(self): self.assertEqual(light_stem("والكتابات"),"كتاب")
+    def test_date(self): self.assertEqual(parse_arabic_date("٥ مارس ٢٠٢٦"),"2026-03-05")
 if __name__=="__main__": unittest.main()
