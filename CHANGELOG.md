@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0 — 2026-12-16
+- 3 new skills: clinic-reception-arabic, arabic-meeting-notes, egyptian-commerce (13 total)
+- 3 new MCP tools: convert_arabic_digits, slugify_arabic, extract_amounts (9 total)
+- One-command skill installer, starter Arabic eval set, issue templates, full Arabic README, CI badge
+- Test suite expanded to 9 tests
+
 ## v0.2.0 — 2026-12-16
 - 3 new skills: arabic-handwriting-grading, egyptian-voice-elderly, arabic-evals (10 skills total)
 - 3 new MCP tools: strip_diacritics, arabic_ratio, bidi_wrap (6 tools total)

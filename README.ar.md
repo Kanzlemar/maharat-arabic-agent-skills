@@ -1,5 +1,20 @@
 # مهارات — مهارات وكلاء عربية
 
-مهارات Agent Skills وأدوات MCP للعربية والعامية المصرية: تطبيع النص، اللهجة، مستندات RTL، RAG عربي، واتساب، فواتير مصرية، ومناهج تعليمية.
+**مهارات Agent Skills وأدوات MCP للعربية والعامية المصرية، للشغل اللي الأدوات العالمية لسه مش بتغطيه.**
 
-التشغيل والاختبار موجودان في README.md. الترخيص Apache-2.0.
+## المهارات (13)
+تطبيع النص العربي، العامية المصرية، مستندات RTL، RAG عربي، واتساب عربي، فواتير مصرية، مناهج تعليمية، تصحيح خط اليد بمراجعة المعلم، صوت مصري لكبار السن، تقييم عربي، استقبال عيادات، محاضر اجتماعات عربية، وتجارة مصرية على واتساب.
+
+## أدوات MCP (9)
+`normalize_arabic`، `dialect_hint`، `contains_arabic`، `strip_diacritics`، `arabic_ratio`، `bidi_wrap`، `convert_arabic_digits`، `slugify_arabic`، `extract_amounts`.
+
+## التشغيل
+```bash
+git clone https://github.com/a01094283456-coder/maharat-arabic-agent-skills
+cd maharat-arabic-agent-skills
+python3 -m unittest discover -s tests
+./scripts/install.sh
+PYTHONPATH=src python3 -m maharat.mcp_server
+```
+
+الترخيص Apache-2.0. الأمثلة مخترعة دائمًا، بلا بيانات طلاب أو مرضى أو عملاء حقيقية.

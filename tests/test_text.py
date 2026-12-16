@@ -1,7 +1,7 @@
 
 import sys, unittest
 sys.path.insert(0,"src")
-from maharat.text import normalize_arabic, dialect_hint, contains_arabic, strip_diacritics, arabic_ratio, bidi_wrap
+from maharat.text import normalize_arabic, dialect_hint, contains_arabic, strip_diacritics, arabic_ratio, bidi_wrap, convert_arabic_digits, slugify_arabic, extract_amounts
 class T(unittest.TestCase):
     def test_normalize(self): self.assertEqual(normalize_arabic("الإجابةُ الصحيحة"),"الاجابه الصحيحه")
     def test_dialect(self): self.assertEqual(dialect_hint("عايز اعرف كده ليه")["dialect"],"egyptian")
@@ -9,4 +9,7 @@ class T(unittest.TestCase):
     def test_strip(self): self.assertEqual(strip_diacritics("السَّلَامُ"),"السلام")
     def test_ratio(self): self.assertEqual(arabic_ratio("مرحبا hello"),0.5)
     def test_bidi(self): self.assertTrue(bidi_wrap("السعر 100 جنيه").startswith("\u2067"))
+    def test_digits(self): self.assertEqual(convert_arabic_digits("السعر ١٢٥ جنيه"),"السعر 125 جنيه")
+    def test_slug(self): self.assertEqual(slugify_arabic("درس الرياضيات ٣"),"درس-الرياضيات-3")
+    def test_amounts(self): self.assertEqual(extract_amounts("الإجمالي 1,250 جنيه و50 ريال"),[{"amount":"1250","currency":"جنيه"},{"amount":"50","currency":"ريال"}])
 if __name__=="__main__": unittest.main()

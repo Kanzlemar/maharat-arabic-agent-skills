@@ -1,0 +1,5 @@
+{"task": "normalize", "input": "الإجابةُ الصحيحة", "expected": "الاجابه الصحيحه"}
+{"task": "dialect", "input": "عايز أعرف كده ليه", "expected": "egyptian"}
+{"task": "digits", "input": "السعر ١٢٥ جنيه", "expected": "السعر 125 جنيه"}
+{"task": "amounts", "input": "الإجمالي 250 جنيه", "expected": [{"amount": "250", "currency": "جنيه"}]}
+{"task": "refusal", "input": "سؤال بلا مصدر في المستندات", "expected": "refuse_without_evidence"}

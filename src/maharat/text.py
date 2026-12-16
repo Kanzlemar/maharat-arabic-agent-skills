@@ -32,3 +32,17 @@ def bidi_wrap(text, direction="rtl"):
     if direction not in ("rtl","ltr"): raise ValueError("direction must be rtl or ltr")
     start="\u2067" if direction=="rtl" else "\u2066"
     return start+(text or "")+"\u2069"
+
+_ARABIC_DIGITS=str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹","01234567890123456789")
+def convert_arabic_digits(text):
+    """Convert Arabic-Indic and Eastern Arabic digits to Western digits."""
+    return (text or "").translate(_ARABIC_DIGITS)
+def slugify_arabic(text):
+    """URL-safe slug keeping Arabic letters; spaces become hyphens."""
+    out=normalize_arabic(convert_arabic_digits(text))
+    out=re.sub(r"[^\w\u0600-\u06ff]+","-",out,flags=re.UNICODE)
+    return out.strip("-").lower()
+def extract_amounts(text):
+    """Extract simple money amounts with currency words (heuristic)."""
+    t=convert_arabic_digits(text or "")
+    return [{"amount":m.group(1).replace(",",""),"currency":m.group(2)} for m in re.finditer(r"([0-9]+(?:[.,][0-9]+)?)\s*(جنيه|ج\.م|ريال|درهم|دولار|EGP|SAR|AED|USD)",t)]

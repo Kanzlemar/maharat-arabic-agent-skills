@@ -1,0 +1,11 @@
+name: Bug report
+description: Report a bug in a skill or MCP tool
+body:
+  - type: input
+    id: component
+    attributes: {label: Skill or tool name}
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes: {label: Steps to reproduce, description: Use invented examples only.}
+    validations: {required: true}

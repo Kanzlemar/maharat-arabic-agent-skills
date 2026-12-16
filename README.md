@@ -1,5 +1,7 @@
 # Maharat — Arabic Agent Skills
 
+[![tests](https://github.com/a01094283456-coder/maharat-arabic-agent-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/a01094283456-coder/maharat-arabic-agent-skills/actions/workflows/tests.yml)
+
 **Agent Skills and MCP tools for Arabic and Egyptian dialect, built for the workflows global tools still miss.**
 
 Arabic is supported in many AI products. Egyptian dialect, RTL documents, Arabic handwriting workflows, local receipts, WhatsApp customer flows, and curriculum structure are not. Maharat packages that missing layer as portable `SKILL.md` skills plus a dependency-free MCP server.
@@ -15,6 +17,9 @@ Arabic is supported in many AI products. Egyptian dialect, RTL documents, Arabic
 - `skills/arabic-handwriting-grading` — Draft marks for Arabic handwritten answers against a rubric, teacher approves every mark.
 - `skills/egyptian-voice-elderly` — Voice-first Egyptian dialect for elderly and non-readers; explains, never diagnoses.
 - `skills/arabic-evals` — Citation, refusal, dialect, RTL, and privacy checks before release.
+- `skills/clinic-reception-arabic` — Clinic front-desk voice/WhatsApp admin; booking and reminders, never diagnosis.
+- `skills/arabic-meeting-notes` — Decisions, owners, and deadlines from Arabic/dialect meetings, nothing invented.
+- `skills/egyptian-commerce` — WhatsApp shop flows with EGP totals, cash on delivery, and InstaPay/Fawry references.
 
 ## Quick start
 ```bash
@@ -27,6 +32,8 @@ PYTHONPATH=src python3 -m maharat.mcp_server
 Install a skill by copying its folder into your agent skills directory, for example:
 ```bash
 cp -r skills/egyptian-dialect ~/.claude/skills/
+# or install all skills:
+./scripts/install.sh
 ```
 
 ## MCP tools
@@ -36,6 +43,9 @@ cp -r skills/egyptian-dialect ~/.claude/skills/
 - `strip_diacritics` — remove vowel marks and tatweel
 - `arabic_ratio` — share of alphabetic characters in Arabic script
 - `bidi_wrap` — Unicode isolates for safe mixed-direction display
+- `convert_arabic_digits` — Arabic-Indic digits to Western digits
+- `slugify_arabic` — URL-safe slugs keeping Arabic letters
+- `extract_amounts` — simple money amount extraction with currency words
 
 ## Roadmap
 - Handwriting grading benchmark with teacher-verified data

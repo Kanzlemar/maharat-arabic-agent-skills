@@ -1,0 +1,13 @@
+name: Skill request
+description: Request a new Arabic/dialect skill
+body:
+  - type: input
+    id: workflow
+    attributes: {label: Workflow, description: What real Arabic workflow should this skill handle?}
+    validations: {required: true}
+  - type: input
+    id: dialect
+    attributes: {label: Dialect / country}
+  - type: textarea
+    id: example
+    attributes: {label: Invented example, description: Never paste real student, patient, or customer data.}
