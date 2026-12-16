@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2.1 — 2026-12-16
+- Fixed all 6 reported demo defects: receipt card arithmetic (283.50), ال-prefixed lexicon matching, 3-case negation (لم/لن/لا), future verb table + phrase order, punctuation tokenization, amount button (الإجمالي/last number, piasters, currency preserved). 15 regression cases.
+
 ## v2.2.0 — 2026-12-16
 - Closed known gaps: 120 unique evals (no variants), Python dialect engine synced with site demo (phrases/negation/future), root lexicon expanded, social preview image
 
