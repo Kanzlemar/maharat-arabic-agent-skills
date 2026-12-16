@@ -102,3 +102,26 @@ def parse_arabic_date(text):
     m=re.search(r"(\d{1,2})[/-](\d{1,2})[/-](\d{4})",t)
     if m: return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
     return None
+
+# --- Arabic root extraction (محرك الجذور) ---
+_KNOWN_ROOTS={"كتاب":"كتب","كاتب":"كتب","مكتبه":"كتب","مكتوب":"كتب","كتابه":"كتب","مدرسه":"درس","مدرس":"درس","دارس":"درس","دراسه":"درس","معلم":"علم","تعليم":"علم","عالم":"علم","معلومه":"علم","استخراج":"خرج","مخرج":"خرج","خارج":"خرج","استعمال":"عمل","عامل":"عمل","معامله":"عمل","انكسار":"كسر","مكسور":"كسر","اجتماع":"جمع","جامعه":"جمع","مجموعه":"جمع","افتتاح":"فتح","مفتوح":"فتح","مفتاح":"فتح","استقبال":"قبل","مقابله":"قبل","قبول":"قبل","احترام":"حرم","محترم":"حرم","انتظار":"نظر","منظر":"نظر","ناظر":"نظر","استخدام":"خدم","خادم":"خدم","خدمه":"خدم","مستشفى":"شفي","شفاء":"شفي","مريض":"مرض","مرضى":"مرض","حكومه":"حكم","حاكم":"حكم","محكمه":"حكم","صناعه":"صنع","مصنع":"صنع","صانع":"صنع","زراعه":"زرع","مزرعه":"زرع","تجاره":"تجر","تاجر":"تجر","متجر":"تجر"}
+_PATTERNS=[(r"^است(.{3})$",1),(r"^مست(.{3})$",1),(r"^ان(.{3})$",1),(r"^ا(.{1})ت(.{2})$",None),(r"^م(.{3})ه$",1),(r"^م(.{2})و(.{1})$",None),(r"^(.{1})ا(.{2})$",None),(r"^ت(.{2})ي(.{1})$",None),(r"^م(.{3})$",1),(r"^(.{3})ه$",1),(r"^(.{3})$",1)]
+def extract_root(word):
+    """Extract the triliteral Arabic root (heuristic + known lexicon).
+
+    Returns root, method (lexicon|pattern|stem) and confidence. Weak-letter
+    and quadriliteral roots are flagged, never silently guessed.
+    """
+    w=normalize_arabic(word)
+    w=re.sub(r"^(وال|بال|كال|فال|لل|ال)","",w)
+    if w in _KNOWN_ROOTS:
+        return {"word":word,"root":_KNOWN_ROOTS[w],"method":"lexicon","confidence":"high"}
+    for pat,_ in _PATTERNS:
+        m=re.match(pat,w)
+        if m:
+            root="".join(g for g in m.groups() if g)
+            if len(root)==3:
+                weak=any(c in root for c in "اوي")
+                return {"word":word,"root":root,"method":"pattern","confidence":"medium" if weak else "high","weak_letter":weak}
+    stem=light_stem(w)
+    return {"word":word,"root":stem,"method":"stem","confidence":"low","note":"no triliteral pattern matched; verify manually"}

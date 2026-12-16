@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.1.0 — 2026-12-16
+- Root engine (محرك الجذور): extract_root MCP tool, pattern + lexicon, weak-letter flagging (15 tools)
+- Full canonical Apache-2.0 LICENSE (GitHub now detects Apache-2.0)
+- Pages site rebuilt: live demo, before/after examples, skills grid
+
 ## v2.0.0 — 2026-12-16
 - All 13 skills rewritten with deep unique content: 282 → 2,009 lines (vocabulary tables, verbatim scripts, worked examples, schemas, rubrics)
 - 5 new MCP tools (14 total): MSA→Egyptian lexicon, Egyptian number words, light stemmer, tokenizer, Arabic date parser

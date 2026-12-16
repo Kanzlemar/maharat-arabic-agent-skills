@@ -1,7 +1,7 @@
 
 import sys, unittest
 sys.path.insert(0,"src")
-from maharat.text import normalize_arabic, dialect_hint, contains_arabic, strip_diacritics, arabic_ratio, bidi_wrap, convert_arabic_digits, slugify_arabic, extract_amounts, msa_to_egyptian_hint, number_to_egyptian_words, light_stem, parse_arabic_date
+from maharat.text import normalize_arabic, dialect_hint, contains_arabic, strip_diacritics, arabic_ratio, bidi_wrap, convert_arabic_digits, slugify_arabic, extract_amounts, msa_to_egyptian_hint, number_to_egyptian_words, light_stem, parse_arabic_date, extract_root
 class T(unittest.TestCase):
     def test_normalize(self): self.assertEqual(normalize_arabic("الإجابةُ الصحيحة"),"الاجابه الصحيحه")
     def test_dialect(self): self.assertEqual(dialect_hint("عايز اعرف كده ليه")["dialect"],"egyptian")
@@ -16,4 +16,8 @@ class T(unittest.TestCase):
     def test_words(self): self.assertEqual(number_to_egyptian_words(1250),"ألف وميتين وخمسين")
     def test_stem(self): self.assertEqual(light_stem("والكتابات"),"كتاب")
     def test_date(self): self.assertEqual(parse_arabic_date("٥ مارس ٢٠٢٦"),"2026-03-05")
+    def test_root(self):
+        self.assertEqual(extract_root("المكتبة")["root"],"كتب")
+        self.assertEqual(extract_root("استخراج")["root"],"خرج")
+        self.assertEqual(extract_root("اجتماع")["root"],"جمع")
 if __name__=="__main__": unittest.main()

@@ -50,6 +50,7 @@ cp -r skills/egyptian-dialect ~/.claude/skills/
 - `number_to_egyptian_words` — amounts in Egyptian words, for reading aloud
 - `light_stem` / `tokenize_arabic` — Arabic search indexing
 - `parse_arabic_date` — Arabic month/digit dates to ISO
+- `extract_root` — triliteral root extraction (محرك الجذور), pattern + lexicon, weak letters flagged
 
 ## Roadmap
 - Handwriting grading benchmark with teacher-verified data
