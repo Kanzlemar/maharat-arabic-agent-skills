@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+title: Maharat — Arabic Agent Skills
+message: If you use Maharat, please cite it.
+authors:
+  - name: Ahmed Ahmed
+license: Apache-2.0
+repository-code: https://github.com/a01094283456-coder/maharat-arabic-agent-skills

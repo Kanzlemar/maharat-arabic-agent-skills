@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0 — 2026-12-16
+- Complete package: SECURITY, CODE_OF_CONDUCT, PR template, Dependabot, CITATION, llms.txt
+- MCP registry server.json, Claude plugin manifest, GitHub Pages site in docs/
+- PyPI-ready metadata, Makefile
+
 ## v0.3.0 — 2026-12-16
 - 3 new skills: clinic-reception-arabic, arabic-meeting-notes, egyptian-commerce (13 total)
 - 3 new MCP tools: convert_arabic_digits, slugify_arabic, extract_amounts (9 total)

@@ -1,0 +1,8 @@
+# Maharat — Arabic Agent Skills
+
+> Agent Skills and MCP tools for Arabic and Egyptian dialect workflows global tools miss: normalization, dialect, RTL documents, Arabic RAG, WhatsApp flows, Egyptian receipts, curriculum, handwriting grading, elderly voice, evals, clinic reception, meeting notes, Egyptian commerce.
+
+- Repository: https://github.com/a01094283456-coder/maharat-arabic-agent-skills
+- Skills: skills/ (13 SKILL.md folders)
+- MCP server: src/maharat/mcp_server.py (9 tools, dependency-free)
+- License: Apache-2.0

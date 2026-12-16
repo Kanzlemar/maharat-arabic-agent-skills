@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.a01094283456-coder/maharat-arabic",
+  "title": "Maharat — Arabic Agent Skills",
+  "description": "Arabic and Egyptian-dialect MCP tools: normalization, dialect detection, RTL/bidi, digits, amounts.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/a01094283456-coder/maharat-arabic-agent-skills",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "maharat-arabic-agent-skills",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
