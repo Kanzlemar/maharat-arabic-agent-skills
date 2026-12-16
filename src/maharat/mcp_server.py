@@ -39,7 +39,7 @@ def handle(req):
             return {"jsonrpc":"2.0","id":rid,"error":{"code":-32602,"message":f"invalid arguments for {name}: {e}"}}
         return {"jsonrpc":"2.0","id":rid,"result":{"content":[{"type":"text","text":json.dumps(result,ensure_ascii=False)}]}}
     if method=="initialize":
-        return {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"maharat-arabic","version":"3.0.1"},"capabilities":{"tools":{}}}}
+        return {"jsonrpc":"2.0","id":rid,"result":{"protocolVersion":"2024-11-05","serverInfo":{"name":"maharat-arabic","version":"3.1.0"},"capabilities":{"tools":{}}}}
     return {"jsonrpc":"2.0","id":rid,"error":{"code":-32601,"message":"method not found"}}
 def main():
     for line in sys.stdin:

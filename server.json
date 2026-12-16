@@ -3,7 +3,7 @@
   "name": "io.github.a01094283456-coder/maharat-arabic",
   "title": "Maharat — Arabic Agent Skills",
   "description": "Arabic and Egyptian-dialect MCP tools: normalization, dialect detection, RTL/bidi, digits, amounts.",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "repository": {
     "url": "https://github.com/a01094283456-coder/maharat-arabic-agent-skills",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "maharat-arabic-agent-skills",
-      "version": "3.0.1",
+      "version": "3.1.0",
       "transport": {
         "type": "stdio"
       }
