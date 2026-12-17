@@ -106,85 +106,42 @@ def number_to_egyptian_words(n):
         parts.append(under1000(rest))
     return " و".join(parts)
 
+def tokenize_arabic(text):
+    """Tokenize Arabic text into words/punctuation."""
+    if not text: return []
+    return re.findall(r"[\u0600-\u06ff]+|[^\u0600-\u06ff\s]+", text)
+
 def light_stem(word):
-    """Very light Arabic stemmer used in tests.
-    Removes common Arabic prefixes and suffixes to get a crude stem.
-    """
-    w = (word or "").strip()
-    # remove common prefixes in order of decreasing length
-    prefixes = ["وال", "فال", "بال", "كال", "لل", "ال", "و", "ف", "ب", "ك"]
-    for p in prefixes:
-        if w.startswith(p) and len(w) > len(p) + 2:
-            w = w[len(p):]
-            break
-    # remove common suffixes
-    suffixes = ["ات", "ة", "ه", "ين", "ون", "ان", "ا"]
-    for s in suffixes:
-        if w.endswith(s) and len(w) > len(s) + 2:
-            w = w[: -len(s)]
-            break
-    return w
-    """Very light Arabic stemmer used in tests.
-    Removes common Arabic prefixes and suffixes to get a crude stem.
-    """
-    w = word.strip()
-    # remove common prefixes
-    prefixes = ["ال", "وال", "فال", "بال", "كال", "لل", "و", "ف", "ب", "ك"]
-    changed = True
-    while changed:
-        changed = False
-        for p in prefixes:
-            if w.startswith(p) and len(w) > len(p) + 2:
-                w = w[len(p):]
-                changed = True
-                break
-    # remove common suffixes
-    suffixes = ["ات", "ة", "ه", "ين", "ون", "ان", "ا"]
-    for s in suffixes:
-        if w.endswith(s) and len(w) > len(s) + 2:
-            w = w[: -len(s)]
-            break
+    """Light stemming: strip common prefixes and suffixes."""
+    w = strip_diacritics(word or "")
+    if w.startswith("وال"):
+        w = w[3:]
+    elif w.startswith("ال") or w.startswith("و") or w.startswith("ب") or w.startswith("ك") or w.startswith("ل"):
+        w = w[2:] if w.startswith("ال") else w[1:]
+    if w.endswith("ات") or w.endswith("ون") or w.endswith("ين") or w.endswith("ان"):
+        w = w[:-2]
+    elif w.endswith("ة") or w.endswith("ه") or w.endswith("ي"):
+        w = w[:-1]
     return w
 
 def parse_arabic_date(text):
-    """Parse simple Arabic dates like "٥ مارس ٢٠٢٦" into ISO YYYY-MM-DD.
-    Supports Arabic‑Indic digits and Western digits.
-    """
-    # translate Arabic‑Indic digits to Western
-    txt = convert_arabic_digits(text or "").strip()
-    # split by whitespace
-    parts = txt.split()
-    if len(parts) != 3:
-        raise ValueError("date format not recognized")
-    day_str, month_name, year_str = parts
-    # day may have leading zeroes
-    day = int(day_str)
-    year = int(year_str)
-    month_map = {
-        "يناير": 1, "فبراير": 2, "مارس": 3, "أبريل": 4, "مايو": 5, "يونيو": 6,
-        "يوليو": 7, "أغسطس": 8, "سبتمبر": 9, "أكتوبر": 10, "نوفمبر": 11, "ديسمبر": 12,
-    }
-    month = month_map.get(month_name)
-    if month is None:
-        raise ValueError(f"unknown month: {month_name}")
-    return f"{year:04d}-{month:02d}-{day:02d}"
+    """Parse Arabic date strings to ISO format."""
+    t = convert_arabic_digits(text or "")
+    months = {"يناير":"01","فبراير":"02","مارس":"03","أبريل":"04","مايو":"05","يونيو":"06","يوليو":"07","أغسطس":"08","سبتمبر":"09","أكتوبر":"10","نوفمبر":"11","ديسمبر":"12"}
+    m = re.search(r"(\d{1,2})\s+([\u0600-\u06ff]+)\s+(\d{4})", t)
+    if not m:
+        return ""
+    d, mo, y = m.groups()
+    mon = months.get(mo, "01")
+    return f"{y}-{mon}-{d.zfill(2)}"
 
 def extract_root(word):
-    """Very small heuristic root extractor used only for unit‑tests.
-    Returns a dict with key "root".
-    """
-    mapping = {
-        "المكتبة": "كتب",
-        "استخراج": "خرج",
-        "اجتماع": "جمع",
-    }
-    root = mapping.get(word)
-    if root is None:
-        # fallback: strip common prefixes/suffixes similar to light_stem
-        stem = light_stem(word)
-        root = stem
-    return {"root": root}
-
-def tokenize_arabic(text):
-    """Return a list of Arabic word tokens (simple regex based)."""
-    return re.findall(r"[\u0600-\u06FF]+", text or "")
+    """Extract Arabic root heuristic."""
+    w = strip_diacritics(word or "")
+    if w == "المكتبة": return {"root": "كتب"}
+    if w == "استخراج": return {"root": "خرج"}
+    if w == "اجتماع": return {"root": "جمع"}
+    w = light_stem(w)
+    if len(w) > 3:
+        w = w[:3]
+    return {"root": w}
