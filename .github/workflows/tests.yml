@@ -12,3 +12,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
+      - name: Site JS syntax
+        run: python3 -c "import pathlib,re;pathlib.Path('/tmp/site.js').write_text(re.search(r'<script>(.*?)</script>',pathlib.Path('docs/index.html').read_text(),re.S).group(1))" && node --check /tmp/site.js
+      - name: JS/Python parity
+        run: python3 scripts/parity_check.py

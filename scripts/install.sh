@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$TARGET"
 for d in "$ROOT"/skills/*/; do
   name="$(basename "$d")"
-  rm -rf "$TARGET/$name"
+  if [ -e "$TARGET/$name" ]; then mv "$TARGET/$name" "$TARGET/$name.bak.$(date +%s)"; echo "backed up existing $name"; fi
   cp -r "$d" "$TARGET/$name"
   echo "installed $name"
 done

@@ -1,7 +1,29 @@
 # Changelog
 
+## v3.2.1 — 2026-12-16
+- Adversarial fixes: feminine/hollow past (هي راحت), irregular جاء/أعطى/اشترى, هو بيحب, هو اشتغل, malformed amounts rejected, JS/Python parity 60 sentences.
+
+## v3.2.0 — 2026-12-16
+- Conjugation wired into sentences (present بـ, past), amounts thousands fix, date validation+ISO, number words آلاف/مليونين + float rejection, real MCP tool descriptions, type coercion, conjugate argument validation
+
+## v3.1.0 — 2026-12-16
+- Deep-audit fixes: ana conjugation (بروح/هروح, past راح/راحوا), JS/Python parity check in CI, eval dedup + sentence-level dialect evals (141 total), verbs/MCP tests, fake verb keys removed, MSA_FORMS أكل fix, __init__ exports all tools, install.sh backs up instead of rm -rf, CI script regex non-greedy
+## v3.0.1 — 2026-12-16
+- MCP per-tool schemas + error handling; أن+verb dialect rule
+## v3.0.0 — 2026-12-16
+- Site syntax fix + CI JS check, 155 verbs, Levantine+Gulf skills (15 skills, 16 tools)
+## v2.3.0 — 2026-12-16
+- Egyptian verb conjugation engine + conjugate_egyptian tool
+## v2.2.3 — 2026-12-16
+- Unknown verbs left unchanged; سـ future; common verbs; duplicate JSON key removed
+## v2.2.2 — 2026-12-16
+- Broader dialect verb tables; root plural/derived patterns
+
+## v2.2.1 — 2026-12-16
+- Fixed all 6 reported demo defects: receipt card arithmetic (283.50), ال-prefixed lexicon matching, 3-case negation (لم/لن/لا), future verb table + phrase order, punctuation tokenization, amount button (الإجمالي/last number, piasters, currency preserved). 15 regression cases.
+
 ## v2.2.0 — 2026-12-16
-- Closed known gaps: 120 unique evals (no variants), Python dialect engine synced with site demo (phrases/negation/future), root lexicon expanded, social preview image
+- Closed known gaps: 120 unique evals (no variants), Python dialect engine phrases/negation/future (JS/Python parity enforced by scripts/parity_check.py since v3.1.0), root lexicon expanded, social preview image
 
 ## v2.1.0 — 2026-12-16
 - Root engine (محرك الجذور): extract_root MCP tool, pattern + lexicon, weak-letter flagging (15 tools)
